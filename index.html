@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>나의 부자 유형은? | 부자 유형 테스트</title>
+<meta name="description" content="8문항, 1분 만에 알아보는 나의 부자 유형. 강점과 돈 새는 구멍, 궁합 유형까지 확인해보세요.">
+<!-- OG 미리보기: 배포 주소 https://km1655.github.io/rich-type-test/ 기준.
+     og:image 는 1200x630 PNG(og/main.png), https 절대경로여야 카톡·SNS 미리보기가 뜹니다. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="부자 유형 테스트">
+<meta property="og:title" content="💎 나의 부자 유형은?">
+<meta property="og:description" content="8문항, 1분 만에 알아보는 나의 부자 유형 테스트">
+<meta property="og:url" content="https://km1655.github.io/rich-type-test/">
+<meta property="og:image" content="https://km1655.github.io/rich-type-test/og/main.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="💎 나의 부자 유형은?">
+<meta name="twitter:description" content="8문항, 1분 만에 알아보는 나의 부자 유형 테스트">
+<meta name="twitter:image" content="https://km1655.github.io/rich-type-test/og/main.png">
+<!-- Umami 집계: 쿠키 없이 방문만 집계하며, 이름·답변·개인정보는 전송하지 않습니다. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ae3a6096-9e7e-4c49-abbf-45429db93c51"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: linear-gradient(160deg, #fff7e6 0%, #ffe9f2 55%, #e8f3ff 100%);
+    min-height: 100dvh; color: #222;
+    display: flex; justify-content: center;
+  }
+  .wrap { width: 100%; max-width: 480px; padding: 24px 20px 40px; }
+  .card {
+    background: #fff; border-radius: 24px; padding: 32px 24px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.08);
+  }
+  h1 { font-size: 28px; line-height: 1.3; text-align: center; }
+  .sub { text-align: center; color: #666; margin: 12px 0 24px; line-height: 1.6; font-size: 15px; }
+  .btn {
+    display: block; width: 100%; border: 0; cursor: pointer;
+    background: #ffb703; color: #222; font-size: 17px; font-weight: 700;
+    padding: 16px; border-radius: 16px; margin-top: 12px;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn.ghost { background: #f1f1f1; font-weight: 600; }
+  .progress { height: 8px; background: #eee; border-radius: 99px; overflow: hidden; margin-bottom: 20px; }
+  .progress > div { height: 100%; background: #ffb703; border-radius: 99px; transition: width .3s; }
+  .qnum { color: #999; font-size: 13px; margin-bottom: 8px; }
+  .qtext { font-size: 20px; font-weight: 700; line-height: 1.45; margin-bottom: 20px; }
+  .choice {
+    display: block; width: 100%; text-align: left; cursor: pointer;
+    background: #fafafa; border: 2px solid #eee; border-radius: 16px;
+    padding: 16px; font-size: 16px; line-height: 1.5; margin-top: 10px; color: #222;
+  }
+  .choice:active { border-color: #ffb703; background: #fff7e6; }
+  .emoji { font-size: 64px; text-align: center; }
+  .type-name { font-size: 30px; font-weight: 800; text-align: center; margin: 8px 0 4px; }
+  .type-tag { text-align: center; color: #888; margin-bottom: 20px; }
+  .row { background: #fafafa; border-radius: 16px; padding: 16px; margin-top: 12px; line-height: 1.6; font-size: 15px; }
+  .row b { display: block; margin-bottom: 4px; font-size: 14px; color: #b07d00; }
+  .row.warn b { color: #d64545; }
+  .notice { text-align: center; color: #aaa; font-size: 12px; margin-top: 20px; line-height: 1.6; }
+  .hidden { display: none !important; }
+  #cardImg { width: 100%; border-radius: 16px; margin-top: 16px; display: none; }
+  .toast {
+    position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%);
+    background: #222; color: #fff; padding: 12px 20px; border-radius: 99px;
+    font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 10;
+    max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: .95; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 시작 화면 -->
+  <section id="screen-start" class="card">
+    <div class="emoji">💎</div>
+    <h1>나의 부자 유형은?</h1>
+    <p class="sub">8문항, 1분이면 끝나요.<br>돈을 모으는 방식에도 성격이 있거든요.</p>
+    <button class="btn" id="btn-start">테스트 시작하기</button>
+    <p class="notice">개인정보는 수집하지 않아요. 답변은 이 기기 안에서만 계산돼요.</p>
+  </section>
+
+  <!-- 문항 화면 -->
+  <section id="screen-quiz" class="card hidden">
+    <div class="progress"><div id="bar" style="width:0%"></div></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="choices"></div>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section id="screen-result" class="card hidden">
+    <div class="emoji" id="r-emoji"></div>
+    <div class="type-name" id="r-name"></div>
+    <div class="type-tag" id="r-tag"></div>
+    <div class="row"><b>💪 강점</b><span id="r-strength"></span></div>
+    <div class="row"><b>🕳️ 돈 새는 구멍</b><span id="r-hole"></span></div>
+    <div class="row warn"><b>⚠️ 이럴 때 지갑·기회 새요</b><span id="r-weak"></span></div>
+    <div class="row"><b>🤝 궁합 유형</b><span id="r-match"></span></div>
+
+    <img id="cardImg" alt="결과 카드 이미지">
+    <p class="notice hidden" id="save-hint">이미지를 길게 눌러 저장할 수도 있어요.</p>
+
+    <button class="btn" id="btn-save">결과 카드 PNG 저장</button>
+    <button class="btn ghost" id="btn-copy">공유 문구 복사</button>
+    <button class="btn ghost" id="btn-retry">다시 하기</button>
+    <p class="notice">개인정보는 수집하지 않아요. 재미로 보는 테스트예요.</p>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+<canvas id="cardCanvas" width="1080" height="1350" class="hidden"></canvas>
+
+<script>
+// ===== 집계 (Umami) =====
+// 개인정보·답변은 전송하지 않고, 완료/공유 클릭 횟수만 셉니다.
+function track(name) {
+  try { if (window.umami && umami.track) umami.track(name); } catch (e) {}
+}
+// 같은 결과에서 저장·복사 클릭은 이벤트별 1회만 집계(합이 완료 수를 넘지 않게)
+function trackOnce(name) {
+  if (trackedThisRound[name]) return;
+  trackedThisRound[name] = true;
+  track(name);
+}
+
+// ===== 유형 데이터 (긍정 80% + 가벼운 팩폭 20%, 약점은 강점의 부작용으로) =====
+const TYPES = {
+  vault:    { emoji:"🏦", name:"금고형", tag:"차곡차곡, 흔들리지 않는 저축 장인",
+    strength:"한번 정한 규칙은 끝까지 지켜요. 통장이 조용히, 하지만 확실하게 불어나는 타입.",
+    hole:"기회 앞에서도 한 번 더 재다 타이밍을 놓칠 때가 있어요.",
+    weak:"돌다리 너무 꼼꼼히 두드리다 남들 다 건너간 뒤 출발하는 편",
+    match:"🎯 사냥형 — 기회는 사냥형이 물어오고, 지키는 건 금고형이 해요." },
+  hunter:   { emoji:"🎯", name:"사냥형", tag:"기회를 보면 바로 움직이는 실행파",
+    strength:"결정이 빠르고 실행력이 좋아요. 남들이 고민할 때 이미 한 발 나가 있어요.",
+    hole:"속도가 빠른 만큼 검증 없이 뛰어드는 지출이 생기기 쉬워요.",
+    weak:"몇십만 원 투자엔 과감한데 배송비 3천 원 앞에서 10분 고민함",
+    match:"🏦 금고형 — 사냥형의 속도에 금고형의 브레이크가 딱 맞아요." },
+  connector:{ emoji:"🤝", name:"연결형", tag:"사람이 곧 자산인 네트워크 부자",
+    strength:"정보와 기회가 사람에게서 흘러들어와요. 부탁도, 소개도 자연스럽게 오가는 타입.",
+    hole:"모임·경조사·선물 지출이 은근히 쌓여요. 거절이 제일 어려운 숙제.",
+    weak:"내 돈 아끼는 건 잘하는데 남 챙기는 자리에서는 지갑이 먼저 열림",
+    match:"📊 분석형 — 연결형이 모은 정보를 분석형이 숫자로 바꿔줘요." },
+  wave:     { emoji:"🌊", name:"파도형", tag:"흐름을 타는 감각파",
+    strength:"분위기와 타이밍을 읽는 감이 좋아요. 흐름이 올 때 크게 타는 타입.",
+    hole:"기분 따라 지출이 출렁여요. 좋은 달과 아닌 달의 차이가 커요.",
+    weak:"월급날엔 부자, 월말엔 수행자 모드가 되는 편",
+    match:"⏰ 루틴형 — 파도형의 감각에 루틴형의 꾸준함이 닻이 돼줘요." },
+  analyst:  { emoji:"📊", name:"분석형", tag:"숫자로 확인해야 움직이는 전략가",
+    strength:"비교하고 따져보고 결정해요. 손해 보는 선택을 잘 안 하는 타입.",
+    hole:"분석이 길어지면 실행이 늦어져요. 완벽한 타이밍은 잘 안 오거든요.",
+    weak:"비교표는 3개 만들었는데 정작 구매 버튼은 다음 주에 누름",
+    match:"🤝 연결형 — 분석형의 계산에 연결형의 정보가 재료가 돼요." },
+  routine:  { emoji:"⏰", name:"루틴형", tag:"매일 조금씩, 복리의 친구",
+    strength:"자동이체·적금·습관으로 돈이 저절로 모이는 구조를 만들어요.",
+    hole:"루틴이 깨지는 달에 한꺼번에 무너지기 쉬워요. 예외 상황에 약한 편.",
+    weak:"계획표는 완벽한데 여행 한 번 다녀오면 한 달치 루틴이 증발함",
+    match:"🌊 파도형 — 루틴형의 꾸준함에 파도형의 감각이 활력을 줘요." },
+  maker:    { emoji:"🛠️", name:"메이커형", tag:"만들어서 버는 창작 부자",
+    strength:"아이디어를 결과물로 바꾸는 힘이 있어요. 부업·사이드 프로젝트와 궁합이 좋아요.",
+    hole:"장비·툴·강의에 먼저 투자하다 회수가 늦어질 때가 있어요.",
+    weak:"새 장비 사는 속도가 결과물 나오는 속도보다 빠른 편",
+    match:"⚖️ 밸런스형 — 메이커형의 아이디어에 밸런스형의 균형 감각이 속도를 맞춰줘요." },
+  balance:  { emoji:"⚖️", name:"밸런스형", tag:"쓸 땐 쓰고 모을 땐 모으는 균형파",
+    strength:"삶의 질과 저축의 균형을 잘 잡아요. 오래 가는 돈 관리의 정석.",
+    hole:"균형이 무난한 만큼 크게 불리는 한 방은 약할 수 있어요.",
+    weak:"다 적당히 잘하는데, 그래서 자랑할 한 줄이 애매한 편",
+    match:"🛠️ 메이커형 — 밸런스형의 균형 감각에 메이커형의 창작 에너지가 날개를 달아줘요." }
+};
+
+// ===== 문항 (16문항 중 랜덤 8문항, 4지선다) =====
+// 각 선택지는 유형 점수를 1점씩 올립니다.
+const QUESTIONS = [
+  { q:"월급이 들어왔다. 가장 먼저 하는 일은?", a:[
+    ["정해둔 금액을 바로 저축·투자 계좌로 옮긴다","vault"],
+    ["눈여겨보던 기회를 바로 실행한다","hunter"],
+    ["고생한 나에게 작은 보상을 준다","wave"],
+    ["쓸 돈과 모을 돈을 반씩 나눠둔다","balance"] ]},
+  { q:"친구가 '이거 돈 된다'며 정보를 가져왔다.", a:[
+    ["일단 숫자부터 검증해본다","analyst"],
+    ["사람이 믿을 만하면 같이 해본다","connector"],
+    ["소액으로 먼저 테스트해본다","hunter"],
+    ["내 루틴에 맞는지만 확인한다","routine"] ]},
+  { q:"갑자기 100만 원이 생겼다.", a:[
+    ["비상금 통장에 넣어둔다","vault"],
+    ["새 장비·도구에 투자한다","maker"],
+    ["절반은 모으고 절반은 쓴다","balance"],
+    ["자동이체 금액을 올린다","routine"] ]},
+  { q:"쇼핑할 때 나의 모습은?", a:[
+    ["비교 사이트 3곳은 기본","analyst"],
+    ["마음에 들면 바로 결제, 후회는 나중에","wave"],
+    ["장바구니에 넣고 며칠 숙성시킨다","vault"],
+    ["리뷰보다 지인 추천을 믿는다","connector"] ]},
+  { q:"부업을 시작한다면?", a:[
+    ["내가 만든 것을 파는 쪽","maker"],
+    ["사람들 연결해주는 쪽","connector"],
+    ["꾸준히 쌓이는 자동 수익 쪽","routine"],
+    ["본업과 균형 맞춰 무리 없이 하는 쪽","balance"] ]},
+  { q:"돈 관리에서 가장 자신 있는 건?", a:[
+    ["안 쓰는 힘","vault"],
+    ["버는 속도","hunter"],
+    ["균형 잡는 감각","balance"],
+    ["기록하고 분석하는 습관","analyst"] ]},
+  { q:"여행 예산을 짤 때 나는?", a:[
+    ["항목별로 표를 만든다","analyst"],
+    ["큰 틀만 정하고 현장에서 즐긴다","wave"],
+    ["적립해둔 여행 통장에서 꺼낸다","routine"],
+    ["현지 맛집·체험은 아끼지 않는다","connector"] ]},
+  { q:"투자에서 가장 중요하게 보는 건?", a:[
+    ["지금 흐름을 타고 있는지","wave"],
+    ["성장 가능성","hunter"],
+    ["꾸준한 배당·이자","routine"],
+    ["내가 이해할 수 있는 분야인지","maker"] ]},
+  { q:"모임 회비가 남았다. 총무인 나는?", a:[
+    ["다음 모임으로 이월한다고 공지한다","balance"],
+    ["참석자 전원에게 정확히 돌려준다","analyst"],
+    ["디저트 사서 다 같이 나눈다","connector"],
+    ["비상금으로 보관해둔다","vault"] ]},
+  { q:"새해 돈 목표를 세운다면?", a:[
+    ["매달 자동이체 금액 고정","routine"],
+    ["수입원 하나 더 만들기","maker"],
+    ["큰 기회 한 번 잡기","hunter"],
+    ["지출 구조 점검하고 최적화","analyst"] ]},
+  { q:"스트레스 받을 때 지출은?", a:[
+    ["맛있는 거 먹으며 푼다","wave"],
+    ["오히려 더 아낀다","vault"],
+    ["친구 만나서 수다로 푼다","connector"],
+    ["운동·산책으로 돈 안 쓰고 푼다","balance"] ]},
+  { q:"가전제품이 고장 났다.", a:[
+    ["수리비와 새 제품 가격을 비교한다","analyst"],
+    ["이참에 좋은 걸로 바꾼다","wave"],
+    ["고쳐 쓸 수 있으면 직접 손본다","maker"],
+    ["적립해둔 가전 교체비로 산다","routine"] ]},
+  { q:"돈에 대한 나의 철학에 가까운 건?", a:[
+    ["돈은 지키는 것부터","vault"],
+    ["돈은 굴려야 큰다","hunter"],
+    ["돈은 사람에게서 온다","connector"],
+    ["돈은 습관이 만든다","routine"] ]},
+  { q:"연말정산 환급금이 들어왔다.", a:[
+    ["갖고 싶던 장비·툴을 산다","maker"],
+    ["미뤄둔 소비에 쓴다","wave"],
+    ["절반 저축, 절반 소비","balance"],
+    ["다음 투자 종잣돈으로","hunter"] ]},
+  { q:"친구들이 말하는 나는?", a:[
+    ["꼼꼼하고 계획적","analyst"],
+    ["추진력 하나는 최고","hunter"],
+    ["사람 챙기는 데 진심","connector"],
+    ["뭐든 만들어내는 손재주꾼","maker"] ]},
+  { q:"10년 뒤 내 통장은?", a:[
+    ["차곡차곡 쌓인 잔고","vault"],
+    ["여러 수입원이 만든 잔고","maker"],
+    ["좋은 타이밍에 탄 잔고","wave"],
+    ["균형 있게 불어난 잔고","balance"] ]}
+];
+
+const $ = id => document.getElementById(id);
+let quiz = [], idx = 0, scores = {}, resultKey = null;
+let trackedThisRound = {};
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function show(id) {
+  ["screen-start","screen-quiz","screen-result"].forEach(s =>
+    $(s).classList.toggle("hidden", s !== id));
+  window.scrollTo(0, 0);
+}
+
+function start() {
+  quiz = shuffle(QUESTIONS).slice(0, 8);
+  idx = 0; scores = {};
+  show("screen-quiz");
+  renderQ();
+}
+
+function renderQ() {
+  const item = quiz[idx];
+  $("bar").style.width = ((idx + 1) / quiz.length * 100) + "%";
+  $("qnum").textContent = (idx + 1) + " / " + quiz.length;
+  $("qtext").textContent = item.q;
+  const box = $("choices");
+  box.innerHTML = "";
+  shuffle(item.a).forEach(([text, key]) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.textContent = text;
+    b.onclick = () => {
+      scores[key] = (scores[key] || 0) + 1;
+      idx++;
+      if (idx < quiz.length) renderQ(); else finish();
+    };
+    box.appendChild(b);
+  });
+}
+
+function finish() {
+  // 최상위 동점이면 동점 후보 중에서 무작위로 고름 (특정 유형·앞 순서 유형이 늘 이기지 않게)
+  const keys = Object.keys(TYPES);
+  let maxScore = 0;
+  keys.forEach(k => { if ((scores[k] || 0) > maxScore) maxScore = scores[k] || 0; });
+  const tied = keys.filter(k => (scores[k] || 0) === maxScore);
+  resultKey = tied[Math.floor(Math.random() * tied.length)];
+  const t = TYPES[resultKey];
+  $("r-emoji").textContent = t.emoji;
+  $("r-name").textContent = t.name;
+  $("r-tag").textContent = t.tag;
+  $("r-strength").textContent = t.strength;
+  $("r-hole").textContent = t.hole;
+  $("r-weak").textContent = t.weak;
+  $("r-match").textContent = t.match;
+  $("cardImg").style.display = "none";
+  $("save-hint").classList.add("hidden");
+  show("screen-result");
+  trackedThisRound = {};
+  track("test_complete");
+}
+
+// ===== 결과 카드 PNG (Canvas로 그려서 저장) =====
+// roundRect 미지원(구형 Android WebView·구형 카톡 인앱) 대비: 지원하면 roundRect, 아니면 arcTo로 같은 둥근 사각형을 그립니다.
+function roundRectPath(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  if (typeof ctx.roundRect === "function") {
+    ctx.roundRect(x, y, w, h, rr);
+    return;
+  }
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+function wrapLines(ctx, text, maxWidth) {
+  const words = String(text).split(" ");
+  const lines = [];
+  let line = "";
+  for (const w of words) {
+    if (!w) continue;
+    const test = line ? line + " " + w : w;
+    if (line && ctx.measureText(test).width > maxWidth) {
+      lines.push(line); line = w;
+    } else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+// 카드 레이아웃 상수 (1080px 폭 기준)
+const CARD = {
+  W: 1080, CARD_X: 60, CARD_TOP: 60, CARD_R: 48,
+  TEXT_X: 130, TEXT_W: 820,
+  EMOJI_Y: 312, NAME_Y: 432, TAG_Y: 498,
+  BLOCKS_TOP: 590,
+  LABEL_FONT: "700 32px sans-serif", LABEL_LH: 46,
+  BODY_FONT: "34px sans-serif", BODY_LH: 48, BLOCK_GAP: 28,
+  FOOTER_FONT: "30px sans-serif", FOOTER_OFFSET: 124, // 카드 하단 테두리에서 하단 문구 베이스라인까지
+  BOTTOM_SAFE: 28, MIN_H: 1350
+};
+
+function drawCard() {
+  const t = TYPES[resultKey];
+  const c = $("cardCanvas"), ctx = c.getContext("2d");
+  const W = CARD.W;
+  const blocks = [
+    ["💪 강점", t.strength, "#b07d00"],
+    ["🕳️ 돈 새는 구멍", t.hole, "#b07d00"],
+    ["⚠️ 이럴 때 지갑·기회 새요", t.weak, "#d64545"],
+    ["🤝 궁합 유형", t.match, "#b07d00"]
+  ];
+
+  // 1) 본문 줄 수를 먼저 측정해 카드 높이를 자동 계산 (기기 폰트 차이로 줄이 늘어도 겹치지 않음)
+  ctx.font = CARD.BODY_FONT;
+  const laid = blocks.map(([label, text, color]) => ({
+    label, color, lines: wrapLines(ctx, text, CARD.TEXT_W)
+  }));
+  const blocksH = laid.reduce((sum, b) => sum + CARD.LABEL_LH + b.lines.length * CARD.BODY_LH, 0)
+                + CARD.BLOCK_GAP * (laid.length - 1);
+  const contentEnd = CARD.BLOCKS_TOP + blocksH; // 마지막 줄 베이스라인 + BODY_LH(여유)
+  const H = Math.max(CARD.MIN_H, Math.ceil(contentEnd + CARD.BOTTOM_SAFE + CARD.FOOTER_OFFSET + CARD.CARD_TOP));
+
+  // 2) 높이를 바꾸면 캔버스가 초기화되므로 높이 확정 뒤 배경부터 다시 그림
+  c.height = H;
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, "#fff7e6"); grad.addColorStop(.55, "#ffe9f2"); grad.addColorStop(1, "#e8f3ff");
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = "#ffffff";
+  roundRectPath(ctx, CARD.CARD_X, CARD.CARD_TOP, W - CARD.CARD_X * 2, H - CARD.CARD_TOP * 2, CARD.CARD_R);
+  ctx.fill();
+
+  // 3) 상단: 이모지·유형명·태그
+  ctx.textAlign = "center"; ctx.fillStyle = "#222";
+  ctx.font = "150px sans-serif";
+  ctx.fillText(t.emoji, W / 2, CARD.EMOJI_Y);
+  ctx.font = "800 84px sans-serif";
+  ctx.fillText(t.name, W / 2, CARD.NAME_Y);
+  ctx.font = "34px sans-serif"; ctx.fillStyle = "#888";
+  ctx.fillText(t.tag, W / 2, CARD.TAG_Y);
+
+  // 4) 본문 4블록
+  ctx.textAlign = "left";
+  let y = CARD.BLOCKS_TOP;
+  for (const b of laid) {
+    ctx.font = CARD.LABEL_FONT; ctx.fillStyle = b.color;
+    ctx.fillText(b.label, CARD.TEXT_X, y);
+    y += CARD.LABEL_LH;
+    ctx.font = CARD.BODY_FONT; ctx.fillStyle = "#333";
+    for (const line of b.lines) {
+      ctx.fillText(line, CARD.TEXT_X, y);
+      y += CARD.BODY_LH;
+    }
+    y += CARD.BLOCK_GAP;
+  }
+
+  // 5) 하단 문구: 카드 하단 안쪽에 고정
+  ctx.textAlign = "center"; ctx.font = CARD.FOOTER_FONT; ctx.fillStyle = "#aaa";
+  ctx.fillText("부자 유형 테스트 · 8문항 1분", W / 2, H - CARD.FOOTER_OFFSET);
+  return c;
+}
+
+let cardFile = null;
+async function makeCardFile() {
+  const canvas = drawCard();
+  const blob = await new Promise((resolve, reject) => {
+    try {
+      canvas.toBlob(b => b ? resolve(b) : reject(new Error("toBlob returned null")), "image/png");
+    } catch (e) { reject(e); }
+  });
+  cardFile = new File([blob], "rich-type-" + resultKey + ".png", { type: "image/png" });
+  // 카톡 인앱 등 다운로드가 막히는 환경용: 이미지를 보여주고 길게 눌러 저장 안내
+  const img = $("cardImg");
+  if (img.getAttribute("src")) URL.revokeObjectURL(img.src);
+  const t = TYPES[resultKey];
+  img.alt = (t ? t.name : "부자 유형") + " 결과 카드";
+  img.src = URL.createObjectURL(blob);
+  img.style.display = "block";
+  $("save-hint").classList.remove("hidden");
+  return cardFile;
+}
+
+async function saveCard() {
+  trackOnce("save_click");
+  let file;
+  try {
+    file = cardFile || await makeCardFile();
+  } catch (e) {
+    toast("결과 카드 만들기에 실패했어요. 화면을 캡처해 주세요");
+    return;
+  }
+  const mobile = matchMedia("(pointer: coarse)").matches;
+  if (mobile && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: "나의 부자 유형" }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  try {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(file);
+    a.download = file.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast("저장이 안 되면 위 이미지를 길게 눌러 저장하세요");
+  } catch (e) {
+    toast("저장이 안 됐어요. 위 이미지를 길게 눌러 저장하세요");
+  }
+}
+
+const TEST_URL = "https://km1655.github.io/rich-type-test/";
+function testUrl() {
+  // 배포 도메인(km1655.github.io) 밖에서 열었을 때는 현재 페이지 주소로 폴백 (file:// 등은 기본 주소)
+  if (/^https?:/.test(location.protocol) && location.hostname !== "km1655.github.io") {
+    return location.origin + location.pathname;
+  }
+  return TEST_URL;
+}
+
+function shareText() {
+  const t = TYPES[resultKey];
+  return `나의 부자 유형은 ${t.emoji} ${t.name}!\n${t.tag}\n⚠️ ${t.weak}\n너는 무슨 유형이야? 8문항 1분 테스트\n${testUrl()}`;
+}
+
+async function copyShare() {
+  trackOnce("copy_click");
+  const text = shareText();
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("공유 문구가 복사됐어요");
+  } catch (e) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); ta.remove();
+      toast("공유 문구가 복사됐어요");
+    } catch (e2) {
+      toast("복사가 안 됐어요. 길게 눌러 직접 복사해 주세요");
+    }
+  }
+}
+
+let toastTimer;
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+$("btn-start").onclick = start;
+$("btn-save").onclick = saveCard;
+$("btn-copy").onclick = copyShare;
+$("btn-retry").onclick = () => {
+  const img = $("cardImg");
+  if (img.getAttribute("src")) URL.revokeObjectURL(img.src);
+  img.removeAttribute("src");
+  cardFile = null;
+  show("screen-start");
+};
+</script>
+</body>
+</html>
