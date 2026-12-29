@@ -365,7 +365,7 @@ const CARD = {
   BLOCKS_TOP: 590,
   LABEL_FONT: "700 32px sans-serif", LABEL_LH: 46,
   BODY_FONT: "34px sans-serif", BODY_LH: 48, BLOCK_GAP: 28,
-  FOOTER_FONT: "30px sans-serif", FOOTER_OFFSET: 124, // 카드 하단 테두리에서 하단 문구 베이스라인까지
+  FOOTER_FONT: "30px sans-serif", FOOTER_OFFSET: 152, URL_OFFSET: 104, // 캔버스 아래 끝에서 하단 문구·주소 베이스라인까지
   BOTTOM_SAFE: 28, MIN_H: 1350
 };
 
@@ -427,6 +427,8 @@ function drawCard() {
   // 5) 하단 문구: 카드 하단 안쪽에 고정
   ctx.textAlign = "center"; ctx.font = CARD.FOOTER_FONT; ctx.fillStyle = "#aaa";
   ctx.fillText("부자 유형 테스트 · 8문항 1분", W / 2, H - CARD.FOOTER_OFFSET);
+  ctx.font = "700 32px sans-serif"; ctx.fillStyle = "#b07d00";
+  ctx.fillText(testUrl().replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, H - CARD.URL_OFFSET);
   return c;
 }
 
@@ -452,6 +454,7 @@ async function makeCardFile() {
 
 async function saveCard() {
   trackOnce("save_click");
+  trackOnce("share_click"); // 저장·복사 중 하나라도 누르면 결과당 1회
   let file;
   try {
     file = cardFile || await makeCardFile();
@@ -492,6 +495,7 @@ function shareText() {
 
 async function copyShare() {
   trackOnce("copy_click");
+  trackOnce("share_click");
   const text = shareText();
   try {
     await navigator.clipboard.writeText(text);
