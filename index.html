@@ -105,7 +105,8 @@
     <img id="cardImg" alt="결과 카드 이미지">
     <p class="notice hidden" id="save-hint">이미지를 길게 눌러 저장할 수도 있어요.</p>
 
-    <button class="btn" id="btn-save">결과 카드 PNG 저장</button>
+    <button class="btn" id="btn-share">친구에게 보내기</button>
+    <button class="btn ghost" id="btn-save">결과 카드 저장</button>
     <button class="btn ghost" id="btn-copy">공유 문구 복사</button>
     <button class="btn ghost" id="btn-retry">다시 하기</button>
     <p class="notice">개인정보는 수집하지 않아요. 재미로 보는 테스트예요.</p>
@@ -488,24 +489,42 @@ function testUrl() {
   return TEST_URL;
 }
 
-function shareText() {
+function shareMessage() {
   const t = TYPES[resultKey];
-  return `나의 부자 유형은 ${t.emoji} ${t.name}!\n${t.tag}\n⚠️ ${t.weak}\n너는 무슨 유형이야? 8문항 1분 테스트\n${testUrl()}`;
+  return `나의 부자 유형은 ${t.emoji} ${t.name}!\n${t.tag}\n⚠️ ${t.weak}\n너는 무슨 유형이야? 8문항 1분 테스트`;
+}
+function shareText() { return shareMessage() + "\n" + testUrl(); }
+
+// 친구에게 보내기: 폰의 공유 창으로 문구와 링크를 보냄. 공유 창이 없는 브라우저(일부 인앱·PC)는 문구를 복사함
+async function shareToFriend() {
+  trackOnce("friend_click");
+  trackOnce("share_click");
+  if (navigator.share) {
+    try { await navigator.share({ title: "나의 부자 유형은?", text: shareMessage(), url: testUrl() }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  await copyText("문구와 링크를 복사했어요. 카톡에 붙여넣어 보내세요");
 }
 
 async function copyShare() {
   trackOnce("copy_click");
   trackOnce("share_click");
+  await copyText("공유 문구가 복사됐어요");
+}
+
+async function copyText(doneMsg) {
   const text = shareText();
   try {
     await navigator.clipboard.writeText(text);
-    toast("공유 문구가 복사됐어요");
+    toast(doneMsg);
   } catch (e) {
     try {
       const ta = document.createElement("textarea");
       ta.value = text; document.body.appendChild(ta);
-      ta.select(); document.execCommand("copy"); ta.remove();
-      toast("공유 문구가 복사됐어요");
+      ta.select();
+      const ok = document.execCommand("copy"); ta.remove();
+      if (!ok) throw new Error("copy failed");
+      toast(doneMsg);
     } catch (e2) {
       toast("복사가 안 됐어요. 길게 눌러 직접 복사해 주세요");
     }
@@ -521,6 +540,7 @@ function toast(msg) {
 }
 
 $("btn-start").onclick = start;
+$("btn-share").onclick = shareToFriend;
 $("btn-save").onclick = saveCard;
 $("btn-copy").onclick = copyShare;
 $("btn-retry").onclick = () => {
